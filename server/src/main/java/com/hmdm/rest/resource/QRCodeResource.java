@@ -257,11 +257,11 @@ public class QRCodeResource {
                                 imageSize = size;
                             }
                             try {
-                                QRCode.from(s)
-                                        .withCharset("UTF-8")
-                                        .to(ImageType.PNG)
-                                        .withSize(imageSize, imageSize)
-                                        .writeTo(output);
+                                QRCode qr = QRCode.from(s);
+                                if (s.chars().anyMatch(c -> c > 127)) {
+                                    qr.withCharset("UTF-8");
+                                }
+                                qr.to(ImageType.PNG).withSize(imageSize, imageSize).writeTo(output);
                                 output.flush();
                             } catch (Exception e) {
                                 e.printStackTrace();

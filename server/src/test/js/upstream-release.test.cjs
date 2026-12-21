@@ -21,7 +21,7 @@ test('Hungarian is registered, selectable and loaded by the entry page', () => {
     assert.equal(constants.SUPPORTED_LANGUAGES.hu, 'hu_HU');
     assert.equal(constants.SUPPORTED_LANGUAGES.hu_HU, 'hu_HU');
     assert.ok(constants.LOCALIZATION_BUNDLES.includes('hu_HU'));
-    assert.equal(constants.APP_VERSION, '5.41.1');
+    assert.equal(constants.APP_VERSION, '5.41.4');
     assert.match(read(`${web}/index.html`), /src='localization\/hu_HU\.js'/);
     assert.match(read(`${web}/app/components/main/view/settings/language.html`), /ng-value="'hu_HU'"/);
 });

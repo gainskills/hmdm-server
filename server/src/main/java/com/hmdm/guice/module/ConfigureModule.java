@@ -25,6 +25,7 @@ public class ConfigureModule extends AbstractModule {
     private final String baseDirectoryParameter = "base.directory";
     private final String filesDirectoryParameter = "files.directory";
     private final String baseUrlParameter = "base.url";
+    private final String baseUrlFrontendParameter = "base.url.frontend";
     private final String pluginFilesDirectoryParameter = "plugins.files.directory";
     private final String usageScenarioParameter = "usage.scenario";
     private final String secureEnrollmentParameter = "secure.enrollment";
@@ -103,9 +104,12 @@ public class ConfigureModule extends AbstractModule {
         this.bindConstant()
                 .annotatedWith(Names.named(filesDirectoryParameter))
                 .to(this.context.getInitParameter(filesDirectoryParameter));
+        String baseUrl = this.context.getInitParameter(baseUrlParameter);
+        this.bindConstant().annotatedWith(Names.named(baseUrlParameter)).to(baseUrl);
+        String baseUrlFrontend = this.context.getInitParameter(baseUrlFrontendParameter);
         this.bindConstant()
-                .annotatedWith(Names.named(baseUrlParameter))
-                .to(this.context.getInitParameter(baseUrlParameter));
+                .annotatedWith(Names.named(baseUrlFrontendParameter))
+                .to(baseUrlFrontend != null ? baseUrlFrontend : baseUrl);
         this.bindConstant()
                 .annotatedWith(Names.named(pluginFilesDirectoryParameter))
                 .to(this.context.getInitParameter(pluginFilesDirectoryParameter));
